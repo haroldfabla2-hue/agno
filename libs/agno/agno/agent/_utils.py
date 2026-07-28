@@ -252,3 +252,56 @@ def deep_copy_field(agent: Agent, field_name: str, field_value: Any) -> Any:
     except Exception:
         # If copy fails, return as is
         return field_value
+
+
+
+
+def add_media_ids_to_session_state(
+    session_state: Dict[str, Any],
+    images: Optional[List[Any]] = None,
+    videos: Optional[List[Any]] = None,
+    audios: Optional[List[Any]] = None,
+    files: Optional[List[Any]] = None,
+) -> Dict[str, Any]:
+    """Inject the IDs of uploaded media into the session_state so the agent is aware of available
+    media even when ``send_media_to_model=False``.
+
+    Only IDs (and basic type metadata) are added; the full media objects stay available via the
+    run input and tool context. Existing keys are preserved and new media is appended.
+
+    Args:
+        session_state: The session state dictionary to update in-place.
+        images: Sequence of Image media artifacts (objects with an ``id`` attribute).
+        videos: Sequence of Video media artifacts.
+        audios: Sequence of Audio media artifacts.
+        files: Sequence of File media artifacts.
+    """
+    if images:
+        existing = session_state.get("images")
+        new_ids = [getattr(img, "id", None) for img in images if getattr(img, "id", None)]
+        if new_ids:
+            merged = list(existing) if existing else []
+            merged.extend(new_ids)
+            session_state["images"] = merged
+    if videos:
+        existing = session_state.get("videos")
+        new_ids = [getattr(vid, "id", None) for vid in videos if getattr(vid, "id", None)]
+        if new_ids:
+            merged = list(existing) if existing else []
+            merged.extend(new_ids)
+            session_state["videos"] = merged
+    if audios:
+        existing = session_state.get("audios")
+        new_ids = [getattr(aud, "id", None) for aud in audios if getattr(aud, "id", None)]
+        if new_ids:
+            merged = list(existing) if existing else []
+            merged.extend(new_ids)
+            session_state["audios"] = merged
+    if files:
+        existing = session_state.get("files")
+        new_ids = [getattr(f, "id", None) for f in files if getattr(f, "id", None)]
+        if new_ids:
+            merged = list(existing) if existing else []
+            merged.extend(new_ids)
+            session_state["files"] = merged
+    return session_state

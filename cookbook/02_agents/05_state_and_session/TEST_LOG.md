@@ -112,3 +112,12 @@
 **Result:** Completed successfully in 23s.
 
 ---
+
+### session_state_with_media_ids.py
+
+**Status:** NOT_RUN
+**Tier:** untagged
+**Description:** Demonstrates the new `add_media_ids_to_session_state` flag for keeping the agent aware of uploaded media when `send_media_to_model=False`.
+**Result:** Cookbook added as part of PR for issue #7306; to be validated by maintainers in CI (.venvs/demo setup required).
+
+---

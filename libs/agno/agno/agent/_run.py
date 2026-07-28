@@ -438,6 +438,19 @@ def _run(
                 # 4. Execute pre-hooks
                 run_input = cast(RunInput, run_response.input)
                 agent.model = cast(Model, agent.model)
+
+                # 4b. Inject uploaded media IDs into the session_state when configured
+                if agent.add_media_ids_to_session_state and run_input is not None:
+                    from agno.agent._utils import add_media_ids_to_session_state as _add_media_ids
+
+                    _add_media_ids(
+                        run_context.session_state,
+                        images=run_input.images,
+                        videos=run_input.videos,
+                        audios=run_input.audios,
+                        files=run_input.files,
+                    )
+
                 if agent.pre_hooks is not None:
                     # Can modify the run input
                     pre_hook_iterator = execute_pre_hooks(
@@ -850,6 +863,19 @@ def _run_stream(
                 # 4. Execute pre-hooks
                 run_input = cast(RunInput, run_response.input)
                 agent.model = cast(Model, agent.model)
+
+                # 4b. Inject uploaded media IDs into the session_state when configured
+                if agent.add_media_ids_to_session_state and run_input is not None:
+                    from agno.agent._utils import add_media_ids_to_session_state as _add_media_ids
+
+                    _add_media_ids(
+                        run_context.session_state,
+                        images=run_input.images,
+                        videos=run_input.videos,
+                        audios=run_input.audios,
+                        files=run_input.files,
+                    )
+
                 if agent.pre_hooks is not None:
                     # Can modify the run input
                     pre_hook_iterator = execute_pre_hooks(
@@ -1574,6 +1600,19 @@ async def _arun(
                 # 4. Execute pre-hooks
                 run_input = cast(RunInput, run_response.input)
                 agent.model = cast(Model, agent.model)
+
+                # 4b. Inject uploaded media IDs into the session_state when configured
+                if agent.add_media_ids_to_session_state and run_input is not None:
+                    from agno.agent._utils import add_media_ids_to_session_state as _add_media_ids
+
+                    _add_media_ids(
+                        run_context.session_state,
+                        images=run_input.images,
+                        videos=run_input.videos,
+                        audios=run_input.audios,
+                        files=run_input.files,
+                    )
+
                 if agent.pre_hooks is not None:
                     # Can modify the run input
                     pre_hook_iterator = aexecute_pre_hooks(
@@ -2256,6 +2295,19 @@ async def _arun_stream(
                 # 4. Execute pre-hooks
                 run_input = cast(RunInput, run_response.input)
                 agent.model = cast(Model, agent.model)
+
+                # 4b. Inject uploaded media IDs into the session_state when configured
+                if agent.add_media_ids_to_session_state and run_input is not None:
+                    from agno.agent._utils import add_media_ids_to_session_state as _add_media_ids
+
+                    _add_media_ids(
+                        run_context.session_state,
+                        images=run_input.images,
+                        videos=run_input.videos,
+                        audios=run_input.audios,
+                        files=run_input.files,
+                    )
+
                 if agent.pre_hooks is not None:
                     pre_hook_iterator = aexecute_pre_hooks(
                         agent,

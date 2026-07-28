@@ -221,6 +221,11 @@ class Agent:
     send_media_to_model: bool = True
     # If True, store media in run output
     store_media: bool = True
+    # If True, automatically add uploaded media (images, videos, audio, files) ids to the session_state
+    # under the keys "images", "videos", "audio" and "files". Useful when send_media_to_model=False
+    # so the agent is aware of available media for subsequent tool calls in the same run.
+    # Only the IDs are added; full media objects stay available via the run input.
+    add_media_ids_to_session_state: bool = False
     # If True, store tool results in run output
     store_tool_messages: bool = True
     # If True, store history messages in run output.
@@ -451,6 +456,7 @@ class Agent:
         update_knowledge: bool = False,
         read_tool_call_history: bool = False,
         send_media_to_model: bool = True,
+        add_media_ids_to_session_state: bool = False,
         system_message: Optional[Union[str, Callable, Message]] = None,
         system_message_role: str = "system",
         introduction: Optional[str] = None,
@@ -623,6 +629,7 @@ class Agent:
         self.update_knowledge = update_knowledge
         self.read_tool_call_history = read_tool_call_history
         self.send_media_to_model = send_media_to_model
+        self.add_media_ids_to_session_state = add_media_ids_to_session_state
         self.system_message = system_message
         self.system_message_role = system_message_role
         self.build_context = build_context

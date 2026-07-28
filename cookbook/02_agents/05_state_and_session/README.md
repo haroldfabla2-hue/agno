@@ -14,6 +14,7 @@ Examples for session state management, chat history, and session persistence.
 - `session_state_events.py` - Session state change events.
 - `session_state_manual_update.py` - Manually update session state.
 - `session_state_multiple_users.py` - Session state with multiple users.
+- `session_state_with_media_ids.py` - Auto-inject uploaded media IDs into session_state when `send_media_to_model=False`.
 - `search_session_history.py` - Search and read previous sessions (two-step pattern).
 - `session_summary.py` - Enable session summaries for context compression.
 
